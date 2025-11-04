@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>HEAL MATE — مساعدك الصحي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SPLASH (3s) -->
+  <div id="splashLoader" class="splash" aria-hidden="false">
+    <div class="splash-inner">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="64" height="64" fill="currentColor">
+          <path d="M256 448l-30.164-27.211C144.069 345.304 64 271.867 64 187.333 64 114.688 120.687 58 193.333 58c43.243 0 84.608 20.053 111.36 51.947h2.613C334.059 78.053 375.424 58 418.667 58 491.312 58 548 114.688 548 187.333c0 84.533-80.069 157.971-161.835 233.456L256 448z"/>
+          <path d="M362.667 138.667h-64v-64h-85.334v64h-64v85.333h64v64h85.334v-64h64z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand">HEAL MATE</div>
+      <div class="sub">تطبيقك الصحي الشخصي</div>
+      <div class="dots" aria-hidden="true">
+        <div class="loader-dot" style="animation-delay:0s"></div>
+        <div class="loader-dot" style="animation-delay:.2s"></div>
+        <div class="loader-dot" style="animation-delay:.4s"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intro -->
+  <section id="intro" class="intro" style="display:none">
+    <div class="intro-card">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="80" height="80" fill="currentColor">
+          <path d="M256 448l-30.164-27.211C144.069 345.304 64 271.867 64 187.333 64 114.688 120.687 58 193.333 58c43.243 0 84.608 20.053 111.36 51.947h2.613C334.059 78.053 375.424 58 418.667 58 491.312 58 548 114.688 548 187.333c0 84.533-80.069 157.971-161.835 233.456L256 448z"/>
+          <path d="M362.667 138.667h-64v-64h-85.334v64h-64v85.333h64v64h85.334v-64h64z" fill="#fff"/>
+        </svg>
+      </div>
+      <h1 id="introTitle">HEAL MATE</h1>
+      <p class="lead">حافظ على صحتك بسهولة — دواء، قياسات، نصيحة، راحة وتمارين</p>
+      <div class="row">
+        <button id="startBtn" class="btn primary">ابدأ الآن</button>
+        <button id="demoBtn" class="btn">عرض سريع</button>
+      </div>
+      <button id="testAlarmBtn" class="btn" style="margin-top:12px;background:var(--danger)">🔔 اختبر المنبه الآن</button>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="app hidden" role="application" aria-live="polite">
+    <header class="topbar">
+      <div class="left">
+        <button id="menuBtn" class="icon-btn" aria-label="القائمة">☰</button>
+        <div class="title" id="appTitle">HEAL MATE</div>
+      </div>
+      <div class="right">
+        <button id="moodBtn" class="icon-btn" title="سجل مزاجك">😊</button>
+        <button id="darkToggle" class="icon-btn" title="الوضع الليلي">🌙</button>
+      </div>
+    </header>
+
+    <aside id="sidebar" class="sidebar" aria-hidden="true">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="40" height="40" fill="currentColor">
+            <path d="M256 448l-30.164-27.211C144.069 345.304 64 271.867 64 187.333 64 114.688 120.687 58 193.333 58c43.243 0 84.608 20.053 111.36 51.947h2.613C334.059 78.053 375.424 58 418.667 58 491.312 58 548 114.688 548 187.333c0 84.533-80.069 157.971-161.835 233.456L256 448z"/>
+            <path d="M362.667 138.667h-64v-64h-85.334v64h-64v85.333h64v64h85.334v-64h64z" fill="#fff"/>
+          </svg>
+        </div>
+        <div class="app-name" id="sidebarAppName">HEAL MATE</div>
+        <button id="closeSidebar" class="icon-btn">✕</button>
+      </div>
+      <nav>
+        <ul>
+          <li><button data-page="page-meds" class="sidebar-link">💊 منظم الأدوية</button></li>
+          <li><button data-page="page-vitals" class="sidebar-link">📊 سجل القياسات الحيوية</button></li>
+          <li><button data-page="page-ai" class="sidebar-link">🧠 المساعد الطبي</button></li>
+          <li><button data-page="page-notes" class="sidebar-link">📝 الملاحظات</button></li>
+          <li><button data-page="page-extras" class="sidebar-link">⚡ إضافات</button></li>
+          <li><button data-page="page-calories" class="sidebar-link">🍎 حساب السعرات</button></li>
+          <li><button data-page="page-exercises" class="sidebar-link">🏋️‍♂️ التمارين</button></li>
+          <li><button data-page="page-hospital" class="sidebar-link">🏥 أقرب مستشفى/صيدلية</button></li>
+          <li><button data-page="page-history" class="sidebar-link">📈 تاريخ النشاط</button></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <button id="fab" class="fab" title="أضف سريع">＋</button>
+
+    <main class="main" id="mainContent">
+      <!-- page-meds -->
+      <section id="page-meds" class="page active" data-color="blue" role="tabpanel" aria-labelledby="tab-meds" tabindex="0">
+        <div class="page-head"><h2>💊 منظم الأدوية</h2><p class="muted">أضف دواء ووقت، واحصل على تذكير صوتي.</p></div>
+        <div class="card">
+          <input id="medName" type="text" placeholder="اسم الدواء" aria-label="اسم الدواء" />
+          <input id="medTime" type="time" />
+          <label class="row-inline"><input id="repeatCheckbox" type="checkbox"> تذكير يومي</label>
+          <div class="row">
+            <button id="addMedBtn" class="btn">أضف</button>
+            <button id="clearMedsBtn" class="btn danger">مسح الكل</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>قائمتي</h3>
+          <ul id="medList" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- page-vitals -->
+      <section id="page-vitals" class="page hidden" data-color="red" role="tabpanel" aria-labelledby="tab-vitals" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>📊 سجل القياسات الحيوية</h2><p class="muted">سجّل قراءاتك الحيوية اليومية للمتابعة.</p></div>
+        <div class="card">
+          <h3>تسجيل جديد اليوم</h3>
+          <input id="bpSys" type="number" placeholder="ضغط الدم الانقباضي (Systolic)" />
+          <input id="bpDia" type="number" placeholder="ضغط الدم الانبساطي (Diastolic)" />
+          <input id="sugar" type="number" placeholder="قراءة السكر (mg/dL أو mmol/L)" />
+          <input id="weight" type="number" placeholder="الوزن (كجم)" />
+          <div class="row">
+            <button id="saveVitalsBtn" class="btn primary">💾 حفظ القراءة</button>
+            <button id="exportVitalsBtn" class="btn">تصدير</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>سجل القراءات</h3>
+          <ul id="vitalsLogList" class="list"></ul>
+        </div>
+      </section>
+
+      <!-- page-ai -->
+      <section id="page-ai" class="page hidden" data-color="purple" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>🧠 المساعد الطبي الذكي</h2><p class="muted">اسأل المساعد عن الأعراض والرعاية العامة — المعلومات عامة فقط ولا تغني عن الطبيب.</p></div>
+
+        <div class="card chat-card">
+          <div id="aiWarning" class="ai-warning">
+            ⚠️ ملاحظة: المعلومات عامة فقط ولا تغني عن استشارة الطبيب. المساعد لا يعطي وصفات دوائية شخصية.
+            <div class="small-muted">مصادر موثوقة مقترحة: Mayo Clinic, WHO, NHS.</div>
+          </div>
+
+          <div id="chatWindow" class="chat-window" role="log" aria-atomic="false"></div>
+
+          <div class="chat-controls">
+            <input id="chatInput" type="text" placeholder="اكتب سؤالك الطبي أو اشرح الأعراض..." aria-label="سؤال للمساعد">
+            <button id="sendChatBtn" class="btn">إرسال</button>
+            <button id="voiceChatBtn" class="btn" title="التحدث صوتياً">🎤</button>
+            <button id="googleSearchBtn" class="btn" title="بحث جوجل عن النص">بحث جوجل</button>
+          </div>
+
+          <div id="quickButtons" class="quick-buttons">
+            <button class="btn small-btn quick" data-q="أعاني من صداع وغثيان منذ البارحة">صداع وغثيان</button>
+            <button class="btn small-btn quick" data-q="أعاني من سعال مستمر">سعال مستمر</button>
+            <button class="btn small-btn quick" data-q="متى اذهب للطوارئ؟">متى الطوارئ؟</button>
+            <button class="btn small-btn quick" data-q="ما هي النصائح لتحسين النوم؟">نصائح للنوم</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- page-notes -->
+      <section id="page-notes" class="page hidden" data-color="green" role="tabpanel" aria-labelledby="tab-notes" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>📝 ملاحظات</h2><p class="muted">مفكرة بسيطة تحفظ تلقائيًا.</p></div>
+        <div class="card">
+          <textarea id="notesBox" rows="8" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+          <div class="row">
+            <button id="saveNotesBtn" class="btn">💾 حفظ</button>
+            <button id="clearNotesBtn" class="btn">مسح</button>
+          </div>
+          <p id="savedMsg" class="saved-msg">✅ تم الحفظ</p>
+        </div>
+      </section>
+
+      <!-- page-extras -->
+      <section id="page-extras" class="page hidden" data-color="teal" role="tabpanel" aria-labelledby="tab-extras" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>⚡ إضافات مفيدة</h2><p class="muted">نصيحة يومية، موسيقى، تنفّس وخيارات مساعدة.</p></div>
+
+        <div class="card"><h3>🌟 نصيحة اليوم</h3><p id="dailyTip" class="tip">...</p><div class="row"><button id="newTipBtn" class="btn">نصيحة جديدة</button><button id="saveTipBtn" class="btn">حفظ</button></div></div>
+
+        <div class="card"><h3>🎶 موسيقى هادئة</h3><p class="muted">تشغيل/إيقاف الموسيقى الخلفية.</p>
+          <div class="row"><button id="playMusicBtn" class="btn">▶ تشغيل / إيقاف</button><button id="changeTrackBtn" class="btn">تغيير المسار</button></div>
+        </div>
+
+        <div class="card"><h3>🕯️ تمرين تنفُّس</h3><p id="breathingText" class="muted">اضغط ابدأ للتمرين 1-4-2</p><div class="row"><button id="startBreathBtn" class="btn">ابدأ</button><button id="stopBreathBtn" class="btn">إيقاف</button></div></div>
+      </section>
+
+      <!-- page-calories -->
+      <section id="page-calories" class="page hidden" data-color="green" role="tabpanel" aria-labelledby="tab-calories" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>🍎 حساب السعرات</h2><p class="muted">اكتب اسم الأكلة واحصل على عدد السعرات مباشرة.</p></div>
+        <div class="card">
+          <input id="calInput" type="text" placeholder="اكتب اسم الأكلة... (مثال: كشري أو رز 2)" />
+          <div class="row">
+            <button id="calcBtn" class="btn">احسب</button>
+            <button id="clearCalcBtn" class="btn">مسح</button>
+          </div>
+          <div id="calResult" class="muted">النتيجة هنا</div>
+        </div>
+      </section>
+
+      <!-- page-exercises -->
+      <section id="page-exercises" class="page hidden" data-color="orange" role="tabpanel" aria-labelledby="tab-exercises" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>🏋️‍♂️ التمارين</h2><p class="muted">اختر التمرين من السهم ثم اضغط مشاهدة الفيديو لفتحه داخل التطبيق.</p></div>
+
+        <div class="card">
+          <label for="exerciseSelect" class="muted">اختر تمريناً</label>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <select id="exerciseSelect" style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--border-color);background:var(--card)"></select>
+            <button id="exercisePrevBtn" class="btn">سابق</button>
+            <button id="exerciseNextBtn" class="btn">تالي</button>
+          </div>
+
+          <div id="exercisePreview" class="card" style="margin-top:12px;">
+            <div id="exerciseName" class="exercise-name" style="font-weight:800;font-size:18px">اختر تمريناً</div>
+            <div id="exerciseDesc" class="exercise-desc muted" style="margin-top:6px">وصف التمرين سيظهر هنا.</div>
+            <div style="margin-top:12px;display:flex;gap:8px;">
+              <button id="watchExerciseBtn" class="btn">مشاهدة الفيديو</button>
+              <button id="addToLogExerciseBtn" class="btn">أضف إلى السجل</button>
+            </div>
+          </div>
+
+          <div style="text-align:center;color:var(--muted);font-size:13px;margin-top:8px;">مجموع التمارين: <span id="exerciseCount">0</span></div>
+        </div>
+      </section>
+
+      <!-- page-hospital -->
+      <section id="page-hospital" class="page hidden" data-color="orange" role="tabpanel" aria-labelledby="tab-hospital" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>🏥 أقرب مستشفى / صيدلية</h2><p class="muted">اسمح بالوصول للموقع لفتح نتائج في خرائط Google.</p></div>
+        <div class="card"><div class="row"><button id="findHospitalBtn" class="btn">اعرض القريب</button><button id="openMapsBtn" class="btn">افتح الخريطة</button></div><p id="mapNote" class="muted">تأكد من تفعيل مشاركة الموقع.</p></div>
+      </section>
+
+      <!-- page-history -->
+      <section id="page-history" class="page hidden" data-color="gray" role="tabpanel" aria-labelledby="tab-history" tabindex="0" aria-hidden="true">
+        <div class="page-head"><h2>📈 تاريخ النشاط</h2><p class="muted">سجل بسيط لأنشطتك: أدوية، تمارين، ملاحظات.</p></div>
+        <div class="card"><ul id="activityLog" class="list"></ul><div class="row"><button id="clearHistoryBtn" class="btn danger">مسح السجل</button><button id="exportBtn" class="btn">تصدير</button></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" role="tablist">
+      <button class="nav-btn active" data-page="page-meds" role="tab" aria-selected="true" id="tab-meds" aria-controls="page-meds">💊</button>
+      <button class="nav-btn" data-page="page-vitals" role="tab" aria-selected="false" id="tab-vitals" aria-controls="page-vitals">📊</button>
+      <button class="nav-btn" data-page="page-ai" role="tab" aria-selected="false" id="tab-ai" aria-controls="page-ai">🧠</button>
+      <button class="nav-btn" data-page="page-notes" role="tab" aria-selected="false" id="tab-notes" aria-controls="page-notes">📝</button>
+      <button class="nav-btn" data-page="page-extras" role="tab" aria-selected="false" id="tab-extras" aria-controls="page-extras">⚡</button>
+    </nav>
+  </div>
+
+  <!-- video dialog -->
+  <dialog id="videoDialog" class="video-dialog" aria-modal="true">
+    <button id="closeVideo" class="close-dialog">✕</button>
+    <div class="video-wrap">
+      <iframe id="exerciseIframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </dialog>
+
+  <!-- audio -->
+  <audio id="alarmRing" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c8a90c0f22.mp3" loop preload="auto"></audio>
+  <audio id="musicTrack" src="" preload="auto"></audio>
+  
+  <!-- Alarm notification overlay -->
+  <div id="alarmOverlay" class="alarm-overlay" style="display:none">
+    <div class="alarm-card">
+      <div class="alarm-icon">⏰</div>
+      <h2 id="alarmMedName">حان وقت الدواء!</h2>
+      <p class="alarm-time" id="alarmTime"></p>
+      <div class="alarm-actions">
+        <button id="stopAlarmBtn" class="btn alarm-stop-btn">إيقاف المنبه</button>
+        <button id="snoozeAlarmBtn" class="btn alarm-snooze-btn">تأجيل 5 دقائق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
